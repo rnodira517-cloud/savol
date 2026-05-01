@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <title>Тести информатика</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px #ccc;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-box">
+  <h2 id="question">Савол...</h2>
+  <div id="answers"></div>
+  <button onclick="nextQuestion()">Оянда</button>
+  <h3 id="result"></h3>
+</div>
+
+<script>
+const quiz = [
+  {
+    question: "Компютер чист?",
+    answers: ["Дастгоҳи ҳисоббарорӣ", "Телефон", "Принтер"],
+    correct: 0
+  },
+  {
+    question: "HTML чӣ аст?",
+    answers: ["Забони барномасозӣ", "Забони нишонагузорӣ", "Система"],
+    correct: 1
+  },
+  {
+    question: "CPU чӣ маъно дорад?",
+    answers: ["Маркази идоракунӣ", "Хотира", "Экран"],
+    correct: 0
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  let q = quiz[current];
+  document.getElementById("question").innerText = q.question;
+  
+  let answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach((ans, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = () => {
+      if(index === q.correct){
+        score++;
+      }
+      nextQuestion();
+    };
+    answersDiv.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if(current < quiz.length){
+    loadQuestion();
+  } else {
+    document.querySelector(".quiz-box").innerHTML =
+      "<h2>Натиҷа</h2><p>Холи шумо: " + score + " аз " + quiz.length + "</p>";
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
